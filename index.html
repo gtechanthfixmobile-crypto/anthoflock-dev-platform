@@ -3,57 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G-Tech AnthoFlock | Developer Team Platform</title>
-  <meta name="description" content="Official invite-only developer hub for G-Tech AnthoFlock. Authorized login only." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>G-Tech AnthoFlock Developer Team Platform | Authorized Entry</title>
+
+  <!-- Global Encryption & Shared Design System -->
+  <link rel="stylesheet" href="modules/global-encryption/global-css.css" />
+
+  <!-- Brand & Currency Icons -->
+  <link rel="icon" type="image/png" href="assets/g-tech-anthoflock-developer-community.png" />
+
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --line: #e2e8f0;
-      --accent: #0ea5e9;
-      --accent-dark: #0284c7;
-      --accent-soft: #e0f2fe;
-      --success: #059669;
-      --radius: 16px;
+      --bg-page: #f6f8fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-primary: #4f46e5;
+      --accent-secondary: #b45309;
+      --border-subtle: #dbe3ee;
+      --success: #0f766e;
+      --warning: #b45309;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(15, 23, 42, 0.05), transparent 34%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
     }
 
-    /* Navigation */
-    .nav {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(248, 250, 252, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .nav-inner {
+    .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
       padding: 14px 20px;
@@ -61,6 +53,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -68,490 +61,530 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--ink);
+      color: inherit;
     }
 
-    .logo-slot {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
-
-    .logo-slot img {
-      width: 100%;
-      height: 100%;
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
       object-fit: cover;
-      display: block;
+      border: 1px solid var(--border-subtle);
     }
 
-    .logo-fallback {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--accent-dark);
-      letter-spacing: -0.02em;
-    }
+    .brand-title { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.8rem; color: var(--text-muted); }
 
-    .brand-text strong {
-      display: block;
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .btn-primary {
-      display: inline-flex;
+    .nav-links {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--ink);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .nav-links a.primary {
+      background: var(--accent-primary);
       color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 20px;
-      border-radius: 10px;
-      transition: transform 0.15s ease, background 0.15s ease;
+      border-color: var(--accent-primary);
     }
 
-    .btn-primary:hover {
-      background: var(--accent-dark);
-      transform: translateY(-1px);
+    .progress-track {
+      height: 4px;
+      width: 100%;
+      background: var(--bg-subtle);
     }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 20px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      transition: border-color 0.15s ease, background 0.15s ease;
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transition: width 0.12s linear;
     }
 
-    .btn-secondary:hover {
-      border-color: #cbd5e1;
-      background: #f1f5f9;
-    }
-
-    /* Main Container */
     .container {
-      max-width: 1120px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 36px 20px 80px;
     }
 
-    /* Hero */
     .hero {
-      padding: 68px 0 48px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .status-line {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--success);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 span {
-      color: var(--accent-dark);
-    }
-
-    .hero p {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 520px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 32px;
       margin-bottom: 28px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .hero-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    /* Visual Panel */
-    .visual-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
-    }
-
-    .panel-head strong {
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .panel-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--success);
-      background: #ecfdf5;
+    .badge {
+      display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
+      background: #eef2ff;
+      color: var(--accent-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
-    .platform-grid {
+    h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 3.5vw, 2.5rem); line-height: 1.2; }
+    h2 { margin: 36px 0 12px; font-size: 1.45rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
+    h3 { margin: 22px 0 8px; font-size: 1.1rem; color: var(--accent-primary); }
+
+    .card-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 18px 0 26px;
     }
 
-    .stat-tile {
-      background: var(--bg);
-      border: 1px solid var(--line);
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
     }
 
-    .stat-tile .label {
-      font-size: 0.74rem;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .stat-tile .value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .eco-list {
+    .currency-row {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .eco-item {
-      display: flex;
+      gap: 14px;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--bg);
     }
 
-    .eco-item span:last-child {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Core Pillars */
-    .section {
-      padding: 48px 0;
-    }
-
-    .section-title {
-      margin-bottom: 24px;
-    }
-
-    .section-title h2 {
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 6px;
-    }
-
-    .section-title p {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .pillar {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .pillar:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
-    }
-
-    .pillar-num {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .pillar h3 {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .pillar p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Login Gate Banner */
-    .gate-banner {
-      margin: 28px 0 60px;
-      background: var(--ink);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .gate-banner h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .gate-banner p {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      max-width: 520px;
-    }
-
-    .gate-banner .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
+    .currency-row img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
       flex-shrink: 0;
-      padding: 12px 24px;
     }
 
-    .gate-banner .btn-primary:hover {
-      background: #38bdf8;
+    .ledger-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--accent-primary);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 44px;
     }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 24px 0 36px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
+      margin: 16px 0;
     }
 
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 40px 0 32px;
-      }
+    .telemetry-item {
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
 
-      .pillars {
-        grid-template-columns: 1fr;
-      }
+    .telemetry-item strong { display: block; font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; }
 
-      .gate-banner {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 28px 24px;
-      }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--accent-primary);
+      background: var(--accent-primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: var(--accent-primary);
+    }
+
+    .status-line {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header class="nav">
-    <div class="nav-inner">
-      <a href="index.html" class="brand">
-        <div class="logo-slot">
-          <!-- Replace assets/logo.png with your actual logo file path later -->
-          <img src="assets/logo.png" alt="G-Tech AnthoFlock Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <span class="logo-fallback" style="display:none;">GT</span>
-        </div>
-        <div class="brand-text">
-          <strong>G-Tech AnthoFlock</strong>
-          <span>Developer Team Platform</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/g-tech-anthoflock-developer-community.png" alt="G-Tech AnthoFlock Developer Community Emblem" />
+        <div>
+          <div class="brand-title">anthoflock-dev-platform</div>
+          <div class="brand-sub">G-Tech Antho Flock &bull; Invite-Only Engineering Hub</div>
         </div>
       </a>
-
-      <a href="auth.html" class="btn-primary">Authorized Login</a>
+      <nav class="nav-links" aria-label="Platform Navigation">
+        <a href="#briefing">Briefing</a>
+        <a href="#modules">Modules</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#device-checkpoint">Checkpoint</a>
+        <a class="primary" href="modules/authenticator-guard.html">Enter Guard</a>
+      </nav>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-bar" id="readProgress"></div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero Section -->
     <section class="hero">
-      <div>
-        <div class="status-line">
-          <span class="status-dot"></span>
-          Invite-Only · Login Only · No Public Sign-Up
+      <span class="badge">AUTHORIZED DEVELOPERS ONLY &bull; ALL RIGHTS RESERVED</span>
+      <h1>Welcome to the G-Tech AnthoFlock Engineering Briefing</h1>
+      <p>
+        If you are reading this page, you are standing at the threshold of a private, invite-only
+        engineering control plane. There is no public sign-up here, no casual browsing, and no
+        shortcut around verification. Every section below exists for one reason: to make sure every
+        authorized developer—and every sub-developer registered into our workflow—understands the
+        exact boundaries, modules, security rules, and accountability standards of
+        <strong>anthoflock-dev-platform</strong> before touching a single protected route.
+      </p>
+    </section>
+
+    <section id="briefing">
+      <h2>1. Read Before You Authenticate: Why This Briefing Is Long</h2>
+      <p>
+        Most developer portals hide their rules behind a one-line terms checkbox that nobody reads.
+        We do the opposite. Because our team collaborates across mobile devices, edge deployments,
+        shared databases, and custom hardware prototypes, a single careless edit or diverted session
+        can break production across multiple projects at once.
+      </p>
+      <p>
+        As an authorized builder, your authority is not a blank check. It is a covenant. You are
+        expected to read through the full operational doctrine—from client-side discipline to
+        server-side secret isolation, from role separation between the Architect Portal and
+        registered developer modules to the audit trail recorded when your device reaches the
+        bottom of this briefing.
+      </p>
+      <p>
+        Yes, this briefing is intentionally thorough. Treat it like a pre-flight checklist: if you
+        rush past the architecture, you will misunderstand why certain actions are blocked, why
+        certain files live in <code>functions/</code> instead of public scripts, and why every
+        sign-in attempt is correlated with device context, time, and approximate location.
+      </p>
+
+      <h3>1.1 Authority, Identity, and Zero Diversion</h3>
+      <p>
+        Unauthorized visitors and automated scrapers have no business inside our workspace. Even
+        among people who know our names or URLs, only explicitly provisioned accounts may pass
+        <code>modules/authenticator-guard.html</code>. Any attempt to spoof a role, tamper with
+        local storage flags, or redirect traffic away from our verified entry flow is treated as a
+        hostile or anomalous event.
+      </p>
+      <p>
+        When a developer logs in from a brand-new browser, an unfamiliar network, or an unexpected
+        hour, the platform must distinguish between a legitimate teammate on a newly provisioned
+        phone and an unauthorized party testing credentials. That is why we pair credential checks
+        with server-enforced session validation and device-audit checkpoints.
+      </p>
+
+      <h3>1.2 Client Code Is Untrusted; Edge Functions Are Law</h3>
+      <p>
+        Any JavaScript or HTML delivered to a browser can be inspected, paused, or rewritten by the
+        person holding the device. Therefore, <strong>anthoflock-dev-platform</strong> never relies
+        solely on client-side checks to grant access or expose database credentials.
+      </p>
+      <p>
+        Configuration loaders for Firebase and Supabase live under <code>functions/</code>, and
+        verification endpoints live under <code>functions/api/</code>. The browser may request a
+        session check or render a guarded view, but the server decides whether the session is valid,
+        which role applies, and whether the request is logged as normal or flagged.
+      </p>
+    </section>
+
+    <section id="modules">
+      <h2>2. Repository Architecture &amp; Exact Module Wiring</h2>
+      <p>
+        Every link and path on this platform is mapped to the repository structure maintained under
+        <code>gtechnanthfix</code>:
+      </p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Authentication Gate</h3>
+          <p><code>modules/authenticator-guard.html</code></p>
+          <p>Enforces login-only entry and coordinates verification handoffs before portal access.</p>
         </div>
-        <h1>Build inside the <span>G-Tech AnthoFlock</span> ecosystem.</h1>
-        <p>
-          A private, survey-gated workspace for vetted builders—featuring isolated live sandboxes,
-          Sentinel AI audits, Flock Bits governance, and synchronized multi-platform infrastructure.
-        </p>
-        <div class="hero-actions">
-          <a href="auth.html" class="btn-primary">Enter Developer Portal</a>
-          <a href="#pillars" class="btn-secondary">Explore Architecture</a>
+        <div class="card">
+          <h3>Architect Portal</h3>
+          <p><code>modules/architect-portal/</code></p>
+          <p>
+            Houses <code>advertisement-architect.html</code> and <code>updates-architect.js</code>
+            for lead broadcasts, spotlights, and system-level oversight.
+          </p>
         </div>
-        <div class="hero-note">
-          Accounts are created exclusively by G-Tech AnthoFlock leadership. Self-registration is disabled.
+        <div class="card">
+          <h3>Registered Developers</h3>
+          <p><code>modules/developer-register-modules/</code></p>
+          <p>
+            Houses <code>developer-dashboard.html</code> and <code>developer-controls.html</code>
+            for vetted sub-developers.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Global Protection &amp; CSS</h3>
+          <p><code>modules/global-encryption/global-css.css</code></p>
+          <p>Shared visual tokens and layout rules across all gated modules.</p>
         </div>
       </div>
 
-      <!-- Visual Ecosystem Card -->
-      <aside class="visual-panel" aria-label="Platform Overview">
-        <div class="panel-head">
-          <strong>Connected Core</strong>
-          <span class="panel-tag">Cloudflare Secured</span>
-        </div>
-        <div class="platform-grid">
-          <div class="stat-tile">
-            <span class="label">Linked Platforms</span>
-            <span class="value">5 Live Apps</span>
-          </div>
-          <div class="stat-tile">
-            <span class="label">Governance Rank</span>
-            <span class="value">100+ Bits</span>
-          </div>
-          <div class="stat-tile">
-            <span class="label">Review Engine</span>
-            <span class="value">Sentinel AI</span>
-          </div>
-          <div class="stat-tile">
-            <span class="label">Access Mode</span>
-            <span class="value">Authorized</span>
-          </div>
-        </div>
-        <div class="eco-list">
-          <div class="eco-item"><span>AnthoCode Studio Lab</span><span>Vercel</span></div>
-          <div class="eco-item"><span>GOMUTION</span><span>Cloudflare Pages</span></div>
-          <div class="eco-item"><span>Genius HGMA</span><span>Cloudflare Pages</span></div>
-          <div class="eco-item"><span>G-Tech Antho Flock</span><span>Netlify</span></div>
-          <div class="eco-item"><span>G-Tech Antho Flock AI</span><span>Netlify</span></div>
-        </div>
-      </aside>
-    </section>
+      <h3>2.1 Backend &amp; Edge Functions</h3>
+      <p>
+        Server-side integrations are grouped in <code>functions/</code>:
+        <code>functions/FIREBASE_CONFIG.js</code> handles multi-project Firebase configuration on the
+        server, <code>functions/SUPABASE_CONFIG.js</code> manages Supabase vault access, and
+        <code>functions/api/</code> provides protected API routes for verification, telemetry sync,
+        and audit logging.
+      </p>
 
-    <!-- Core Pillars -->
-    <section id="pillars" class="section">
-      <div class="section-title">
-        <h2>Built for serious collaboration</h2>
-        <p>Everything inside the hub is modular, audited, and tightly controlled.</p>
-      </div>
-      <div class="pillars">
-        <article class="pillar">
-          <span class="pillar-num">01 · WORKSPACE</span>
-          <h3>Forums &amp; Live Sandboxes</h3>
-          <p>Categorized engineering threads with embedded, isolated iframe code runners for instant peer testing.</p>
-        </article>
-        <article class="pillar">
-          <span class="pillar-num">02 · SECURITY</span>
-          <h3>Sentinel AI Audits</h3>
-          <p>Automated peer-review guardrails paired with server-side Cloudflare environment isolation for all credentials.</p>
-        </article>
-        <article class="pillar">
-          <span class="pillar-num">03 · ECONOMY</span>
-          <h3>Flock Bits &amp; Flock King</h3>
-          <p>Contribution-based ledger rewards where reaching 100+ Bits unlocks governance, polling, and moderation authority.</p>
-        </article>
+      <h3>2.2 Currency &amp; Governance Assets</h3>
+      <div class="card-grid">
+        <div class="card currency-row">
+          <img src="assets/flockBit-currency.jpg" alt="Flock Bit currency emblem" />
+          <div>
+            <strong>Flock Bit</strong>
+            <p style="margin:4px 0 0;">Tracks peer contributions, QA checks, and active engineering participation.</p>
+          </div>
+        </div>
+        <div class="card currency-row">
+          <img src="assets/flockKing-currency.jpg" alt="Flock King currency emblem" />
+          <div>
+            <strong>Flock King</strong>
+            <p style="margin:4px 0 0;">Elevated standing &amp; governance tier (100+ Bits milestone).</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Bottom Login Gate -->
-    <section class="gate-banner">
-      <div>
-        <h2>Already authorized to join?</h2>
-        <p>
-          Proceed to the secure login portal with the credentials assigned to you by G-Tech AnthoFlock.
-          Unauthorized access and copying are strictly prohibited.
-        </p>
-      </div>
-      <a href="auth.html" class="btn-primary">Go to Login &rarr;</a>
+    <section id="ecosystem">
+      <h2>3. Connected G-Tech AnthoFlock Ecosystem</h2>
+      <p>
+        Changes coordinated inside this hub can affect five connected surfaces. Treat each target
+        with release discipline:
+      </p>
+      <ul>
+        <li><strong>AnthoCode Studio Lab</strong> (Vercel) — Code studio, prototyping, and lab experiments.</li>
+        <li><strong>GOMUTION</strong> (<code>gomution.pages.dev</code>) — Motion, hardware prototypes, and showcase hub.</li>
+        <li><strong>Genius HGMA</strong> (<code>genius-hgma.pages.dev</code>) — Academic and educational platform.</li>
+        <li><strong>G-Tech Antho Flock</strong> (<code>g-tech-antho-flock.netlify.app</code>) — Community and ecosystem portal.</li>
+        <li><strong>G-Tech Antho Flock AI</strong> (<code>g-tech-antho-flock-ai.netlify.app</code>) — AI assistant and tooling layer.</li>
+      </ul>
     </section>
+
+    <section>
+      <h2>4. Operational Discipline: Commits, Reviews, and Incident Response</h2>
+      <p>
+        Before pushing updates to any connected portal, verify that no secrets are hardcoded in
+        HTML or client scripts, confirm that gated routes still reject unauthenticated sessions, and
+        document breaking changes in your team updates. If you spot an unauthorized login alert or
+        an unexpected device fingerprint in the audit log, revoke active sessions immediately and
+        escalate to the Architect.
+      </p>
+      <p>
+        Keep scrolling to the end of this briefing to unlock the <strong>End-of-Page Device
+        Registration &amp; Verification Checkpoint</strong>.
+      </p>
+    </section>
+
+    <!-- End-of-Page Verification & Device Registration Checkpoint -->
+    <section id="device-checkpoint" class="ledger-box" aria-live="polite">
+      <span class="badge">END-OF-PAGE SECURITY CHECKPOINT</span>
+      <h2 style="margin-top:6px; border:none; padding:0;">Device Scan, Audit &amp; Sync</h2>
+      <p>
+        Reaching the bottom of this briefing unlocks the device-audit check. Just like financial
+        institutions record device context, timestamps, and authorized location signals during
+        sensitive actions, this checkpoint prepares a signed audit payload for
+        <code>/functions/api/device-audit</code> (with optional GPS only if you grant permission).
+      </p>
+
+      <div class="telemetry-grid" id="telemetryGrid">
+        <div class="telemetry-item"><strong>Checkpoint State</strong><span id="cpState">Scroll to bottom to unlock</span></div>
+        <div class="telemetry-item"><strong>Device Profile</strong><span id="cpDevice">Pending</span></div>
+        <div class="telemetry-item"><strong>Timestamp (UTC &amp; Local)</strong><span id="cpTime">Pending</span></div>
+        <div class="telemetry-item"><strong>Location Signal</strong><span id="cpGeo">Not requested (IP recorded server-side)</span></div>
+      </div>
+
+      <label style="display:flex; gap:10px; align-items:flex-start; font-size:0.92rem;">
+        <input type="checkbox" id="consentCheck" />
+        <span>
+          I am an authorized developer consenting to record this device fingerprint, timestamp,
+          and optional location signal for login-anomaly detection and sync.
+        </span>
+      </label>
+
+      <div class="actions">
+        <button type="button" id="scanSyncBtn" disabled>Scan &amp; Sync Device Audit</button>
+        <button type="button" class="secondary" id="gpsBtn" disabled>Request GPS Location</button>
+        <a class="nav-links" href="modules/authenticator-guard.html" style="text-decoration:none;">
+          <button type="button" class="secondary">Proceed to Authenticator Guard</button>
+        </a>
+      </div>
+
+      <div class="status-line" id="statusLine">
+        Waiting for scroll completion at the bottom of the briefing.
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; G-Tech Antho Flock &bull; All Rights Reserved (<a href="LICENSE">LICENSE</a>)</div>
+      <div>Docs: <a href="README.md">README.md</a> &bull; Assets: <a href="assets/readme.md">assets/readme.md</a></div>
+    </footer>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span>&copy; 2026 G-Tech AnthoFlock / Precious Ifeanyichukwu Godfrey. All Rights Reserved.</span>
-      <span>Hosted on Cloudflare Pages &middot; Proprietary Software</span>
-    </div>
-  </footer>
+  <script>
+    (function () {
+      const progressBar = document.getElementById("readProgress");
+      const checkpoint = document.getElementById("device-checkpoint");
+      const cpState = document.getElementById("cpState");
+      const cpDevice = document.getElementById("cpDevice");
+      const cpTime = document.getElementById("cpTime");
+      const cpGeo = document.getElementById("cpGeo");
+      const consentCheck = document.getElementById("consentCheck");
+      const scanSyncBtn = document.getElementById("scanSyncBtn");
+      const gpsBtn = document.getElementById("gpsBtn");
+      const statusLine = document.getElementById("statusLine");
 
+      let unlocked = false;
+      let coords = null;
+
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.round((doc.scrollTop / max) * 100)) : 100;
+        progressBar.style.width = pct + "%";
+      }
+
+      function buildDevicePayload() {
+        const now = new Date();
+        return {
+          event: "briefing_end_device_check",
+          platform: navigator.platform || "unknown",
+          userAgent: navigator.userAgent,
+          language: navigator.language,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+          screen: `${window.screen.width}x${window.screen.height}x${window.screen.colorDepth}`,
+          timestampIso: now.toISOString(),
+          timestampLocal: now.toString(),
+          geolocation: coords
+        };
+      }
+
+      function renderTelemetry(payload) {
+        cpDevice.textContent = `${payload.platform} • ${payload.screen}`;
+        cpTime.textContent = payload.timestampIso;
+        cpGeo.textContent = payload.geolocation
+          ? `${payload.geolocation.lat.toFixed(4)}, ${payload.geolocation.lng.toFixed(4)} (±${Math.round(payload.geolocation.accuracy)}m)`
+          : "IP & headers recorded server-side";
+      }
+
+      function refreshButtons() {
+        const ready = unlocked && consentCheck.checked;
+        scanSyncBtn.disabled = !ready;
+        gpsBtn.disabled = !unlocked;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting) && !unlocked) {
+            unlocked = true;
+            cpState.textContent = "Unlocked at end of briefing";
+            renderTelemetry(buildDevicePayload());
+            refreshButtons();
+            statusLine.textContent =
+              "Checkpoint unlocked. Check the consent box to register and sync your device telemetry.";
+          }
+        },
+        { threshold: 0.35 }
+      );
+
+      observer.observe(checkpoint);
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      consentCheck.addEventListener("change", refreshButtons);
+
+      gpsBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          statusLine.textContent = "Geolocation API is unavailable on this browser.";
+          return;
+        }
+        statusLine.textContent = "Requesting GPS permission...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            coords = {
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              accuracy: pos.coords.accuracy
+            };
+            renderTelemetry(buildDevicePayload());
+            statusLine.textContent = "GPS coordinates attached to the audit payload.";
+          },
+          (err) => {
+            statusLine.textContent = `GPS skipped (${err.message}). Server-side IP/time audit remains available.`;
+          },
+          { enableHighAccuracy: false, timeout: 8000 }
+        );
+      });
+
+      scanSyncBtn.addEventListener("click", async () => {
+        const payload = buildDevicePayload();
+        renderTelemetry(payload);
+        statusLine.textContent = "Syncing device audit with /functions/api/device-audit...";
+
+        try {
+          const res = await fetch("/functions/api/device-audit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          statusLine.textContent = `Device audit synced (Audit ID: ${data.auditId || "recorded"}). You may proceed to Authenticator Guard.`;
+        } catch (err) {
+          // Local staging fallback when edge API is not yet deployed
+          sessionStorage.setItem("anthoflock_last_device_audit", JSON.stringify(payload));
+          statusLine.textContent = `Edge endpoint not reachable yet (${err.message}). Staged audit locally for session verification; wire /functions/api/device-audit for server-side flagging.`;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
